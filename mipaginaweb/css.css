@@ -1,0 +1,256 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+/* ===== BODY ===== */
+body {
+  background: linear-gradient(135deg, #001f3f, #ff4136); /* Azul oscuro a rojo barbería */
+  color: #fff;
+}
+
+/* ===== HEADER ===== */
+.header {
+  background: linear-gradient(to right, #ff4136, #001f3f); /* rojo a azul */
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  position: relative;
+  border-bottom: 4px solid #fff;
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: bold;
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.navbar a:hover {
+  color: #ffeb3b;
+}
+
+/* Hamburguesa */
+.menu-toggle {
+  display: none;
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+}
+
+.hamburger span {
+  width: 25px;
+  height: 3px;
+  background-color: white;
+  border-radius: 2px;
+}
+
+/* ===== CARRUSEL ===== */
+.slider {
+  position: relative;
+  width: 90%;
+  max-width: 900px;
+  margin: 30px auto;
+  overflow: hidden;
+  border-radius: 15px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+  background-color: #eee;
+}
+
+.slides {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+}
+
+.slide {
+  flex: 0 0 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.slide img {
+  width: 100%;
+  height: auto;
+  max-height: 450px;
+  object-fit: contain;
+  border-radius: 15px;
+  background-color: #eee;
+}
+
+/* ===== SECCIONES ===== */
+section {
+  padding: 40px 20px;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #ffeb3b;
+}
+
+/* Columnas */
+.fila {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.columna {
+  flex: 1 1 220px;
+  background: rgba(0,0,0,0.5);
+  border-radius: 10px;
+  padding: 15px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.columna img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+/* ===== GALERÍA ===== */
+.galeria {
+  padding: 40px 20px;
+  background-color: rgba(255, 255, 255, 0.1); /* semitransparente sobre el fondo barbería */
+  border-radius: 15px;
+}
+
+.galeria h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #ffeb3b;
+}
+
+.galeria .fila {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.galeria .fila img {
+  flex: 1 1 220px;
+  max-width: 220px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  transition: transform 0.3s, box-shadow 0.3s;
+  cursor: pointer;
+}
+
+.galeria .fila img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+}
+
+/* ===== CONTACTO ===== */
+.contacto {
+  background: linear-gradient(to right, #ff4136, #001f3f);
+  color: white;
+  padding: 40px 20px;
+  border-radius: 15px;
+  margin: 30px 0;
+  text-align: center;
+}
+
+.contacto h2 {
+  color: #fffde7;
+  margin-bottom: 25px;
+  font-size: 2rem;
+}
+
+.contacto p {
+  margin: 10px 0;
+  font-size: 1.1rem;
+}
+
+.contacto a {
+  color: #ffeb3b;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.contacto a:hover {
+  color: #fffde7;
+  text-decoration: underline;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background: #001f3f;
+  color: white;
+  text-align: center;
+  padding: 20px 0;
+  margin-top: 30px;
+}
+
+footer a {
+  color: #ffeb3b;
+  text-decoration: none;
+}
+
+footer a:hover {
+  color: #ff4136;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .navbar ul {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 60px;
+    right: 0;
+    background: #001f3f;
+    width: 200px;
+    padding: 10px;
+    border-radius: 5px;
+  }
+
+  .menu-toggle:checked + .hamburger + .navbar ul {
+    display: flex;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .galeria .fila img {
+    flex: 1 1 45%;
+    height: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .galeria .fila img {
+    flex: 1 1 90%;
+    height: auto;
+  }
+}
